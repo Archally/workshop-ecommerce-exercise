@@ -1,5 +1,9 @@
 # Workshop exercise: model an ecommerce shop
 
+> **Reference branch (`blueprint-reference`):** This branch adds the complete validated Archally
+> Blueprint v2.8 reference model in `.blueprint/v2.8/`. Switch to `main` for the blank exercise
+> starting point.
+
 This repository holds a small ecommerce shop and the documents its team left behind. Your task is
 to model the shop from its code and documents with your AI agent, as an Archally Blueprint.
 
@@ -63,8 +67,9 @@ the path. Set it to your clone of the schema repository before you start, for ex
 
 ## Reference model
 
-A reference model of this shop will be published separately later, so you can compare your model
-with it.
+You are currently viewing the `blueprint-reference` branch, which contains the validated Archally
+Blueprint v2.8 reference model in `.blueprint/v2.8/`. Switch to `main` to work through the
+exercise without the reference model.
 
 ## Licence
 
