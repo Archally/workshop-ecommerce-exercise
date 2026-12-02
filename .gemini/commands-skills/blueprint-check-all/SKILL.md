@@ -1,4 +1,10 @@
-# /blueprint-validate
+---
+name: "blueprint-check-all"
+description: "Run the deterministic trio (validate, check, quality) on a blueprint and drive it clean"
+disable-model-invocation: true
+---
+
+# /blueprint-check-all
 
 Run the schema repository's three local checks on a blueprint and drive them to a clean run.
 
@@ -35,7 +41,7 @@ Argument: `$ARGUMENTS` - path to the blueprint directory (e.g. `.blueprint/v2.8`
    ```
 
    Run a missing prerequisite only with the user's consent (`install` fetches npm dependencies,
-   `run build` compiles the TypeScript tools; Node 20 or later).
+   `run build` compiles the TypeScript tools; Node 22 or later).
 
 3. **Run the trio** with absolute paths. `npm --prefix` runs each script from the schema root, so a
    relative path, or a configuration file the tool looks for in the working directory, would resolve

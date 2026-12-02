@@ -12,18 +12,24 @@ There is no model here, and no answer key. You build the model yourself.
 - `sources/` - the scattered documentation: meeting notes (DOCX), architecture notes (PDF), boards
   with speaker notes (PPTX), a work plan and an acceptance-test export (XLSX), and a decision record
   (Markdown). The documents do not always agree with each other or with the code.
+- `prompts/` - copy-pasteable, hint-free task prompts for your agent:
+  - `prompts/01-exercise-order-to-stock.md` - core exercise flow (order placement to stock
+    reservation).
+  - `prompts/02-homework-full-shop.md` - follow-up homework prompt to model the rest of the shop.
 
 ## How to start
 
-1. Clone this repository and open it in your agent host (Claude Code, Codex, Cursor or another).
+1. Clone this repository and open it in your agent host (Claude Code, Codex, Cursor, or Antigravity
+   Gemini).
 2. Get the public schema and validator from
    [github.com/Archally/blueprint-schema](https://github.com/Archally/blueprint-schema) and follow
    its README to set them up.
-3. Ask your agent to read `code/` and every document in `sources/`, then to create a Blueprint v2.8
-   model in `.blueprint/v2.8/` at the root of this repository.
-4. Start with one flow: a customer places an order and stock is reserved. The rest of the shop is
-   homework.
-5. Validate after each modeling step and fix the errors before you extend the model.
+3. Export `BLUEPRINT_SCHEMA_ROOT` pointing at your clone of the schema repository, for example
+   `export BLUEPRINT_SCHEMA_ROOT=~/src/blueprint-schema`.
+4. Copy and paste `prompts/01-exercise-order-to-stock.md` into your agent to model the first core
+   flow in `.blueprint/v2.8/` and validate it.
+5. For homework, continue with `prompts/02-homework-full-shop.md` to extend the model to the rest
+   of the shop, validating after each step.
 
 Tips for a good model:
 
@@ -36,10 +42,10 @@ Tips for a good model:
 
 ## Agent and skills
 
-The repository carries a public blueprint-modeling kit: a `blueprint-modeler` agent, fifteen method
+The repository carries a public blueprint-modeling kit: a `blueprint-modeler` agent, sixteen method
 skills (domain discovery, DDD, Event Storming, SBVR business rules, capability mapping, schema
-gotchas and more) and two commands, `/blueprint-new` and `/blueprint-validate`. It needs no Archally
-CLI and no MCP server. Each host picks it up when you open this folder:
+gotchas, release scope and more) and two commands, `/blueprint-new` and `/blueprint-check-all`. It
+needs no Archally CLI and no MCP server. Each host picks it up when you open this folder:
 
 - **Claude Code** reads `CLAUDE.md`, which imports `AGENTS.md`, and finds the agent, commands and
   skills in `.claude/`.
@@ -48,6 +54,8 @@ CLI and no MCP server. Each host picks it up when you open this folder:
   follow. Commands are plain files in `.agents/commands/`. <!-- public-docs-scan:allow Codex and Cursor read this path -->
 - **Cursor** reads `AGENTS.md`, the skills in `.agents/skills/`, and the agent and commands in <!-- public-docs-scan:allow Codex and Cursor read this path -->
   `.cursor/`.
+- **Antigravity (Gemini)** reads `AGENTS.md`, loads skills from `.agents/skills/`, and loads slash <!-- public-docs-scan:allow Antigravity reads this path -->
+  commands from `.gemini/commands-skills/` (registered via `.agents/skills.json`). <!-- public-docs-scan:allow Antigravity reads this path -->
 
 The agent finds the schema through the `BLUEPRINT_SCHEMA_ROOT` environment variable, or asks you for
 the path. Set it to your clone of the schema repository before you start, for example
