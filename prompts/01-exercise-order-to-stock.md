@@ -3,7 +3,7 @@
 Copy and paste the prompt below into your AI agent (Claude Code, Codex, Cursor, or Antigravity Gemini) after setting `BLUEPRINT_SCHEMA_ROOT` to your local clone of `github.com/Archally/blueprint-schema`.
 
 ```text
-Inspect the application code under `code/` and every document under `sources/`.
+Inspect the application code under `code/` and every document under `docs/`.
 
 Your task is to create a valid Archally Blueprint v2.8 model under `.blueprint/v2.8/` covering one
 core business flow first:
@@ -15,13 +15,13 @@ Requirements:
    modeling skills you need on demand.
 2. Model the bounded contexts, domain concepts, operations, interactions/flows, business rules,
    architectural decisions, open questions/inquiries, and test traceability relevant to this core
-   flow, grounded strictly in what exists in `code/` and `sources/`.
+   flow, grounded strictly in what exists in `code/` and `docs/`.
 3. Cite exact evidence for every modeled fact:
    - link code-backed elements to the real source files and test files under `code/`;
    - cite the original file and location (page, slide, sheet, row, or section) for every fact
-     taken from `sources/`.
+     taken from `docs/`.
 4. Separate behavior that actually runs in `code/` today from behavior that is only planned or
-   proposed in `sources/`.
+   proposed in `docs/`.
 5. Whenever two sources disagree with each other or with `code/`, record both accounts and keep
    the question explicitly open unless a source with clear authority settles it.
 6. Never invent metrics, risk ratings, or test results just to silence a warning.

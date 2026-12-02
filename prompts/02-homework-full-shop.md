@@ -4,13 +4,13 @@ Use this follow-up prompt after `prompts/01-exercise-order-to-stock.md` passes v
 
 ```text
 Extend the existing Archally Blueprint v2.8 model in `.blueprint/v2.8/` to cover the rest of the
-ecommerce shop based on `code/` and every document in `sources/`.
+ecommerce shop based on `code/` and every document in `docs/`.
 
 Requirements:
 1. Inspect the existing `.blueprint/v2.8/` model first and extend it cleanly without breaking or
    duplicating already modeled entities and references.
 2. Add the remaining bounded contexts, domain concepts, operations, business rules, decisions,
-   open questions/inquiries, and test traceability observed across `code/` and `sources/`.
+   open questions/inquiries, and test traceability observed across `code/` and `docs/`.
 3. Preserve all grounding rules:
    - cite exact code paths and document locations (page, slide, sheet, row, or section);
    - keep current runtime behavior distinct from planned or proposed behavior;

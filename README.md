@@ -9,7 +9,7 @@ There is no model here, and no answer key. You build the model yourself.
 
 - `code/` - the application: a storefront and a shop administration app, four services (products,
   customers, orders, inventory) and contract tests for the orders service.
-- `sources/` - the scattered documentation: meeting notes (DOCX), architecture notes (PDF), boards
+- `docs/` - the scattered documentation: meeting notes (DOCX), architecture notes (PDF), boards
   with speaker notes (PPTX), a work plan and an acceptance-test export (XLSX), and a decision record
   (Markdown). The documents do not always agree with each other or with the code.
 - `prompts/` - copy-pasteable, hint-free task prompts for your agent:
@@ -68,6 +68,6 @@ with it.
 
 ## Licence
 
-Everything in this repository, the application code in `code/`, the documents in `sources/` and the
+Everything in this repository, the application code in `code/`, the documents in `docs/` and the
 agent and skill files, is licensed under the Apache License, Version 2.0; see `LICENSE`.
 Third-party dependencies keep their own licence terms.
